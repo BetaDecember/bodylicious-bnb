@@ -3,11 +3,13 @@ node_modules/
 dist/
 .turbo/
 *.tsbuildinfo
+.medusa/
 
 .env
 .env.local
 .env.production
 .env.*.local
+.env.template
 
 .DS_Store
 *.log
