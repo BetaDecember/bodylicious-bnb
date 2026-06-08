@@ -1,4 +1,5 @@
 import { Hero } from "@/components/home/hero"
+import { NewsletterForm } from "@/components/home/newsletter-form"
 
 export default function Home() {
   return (
@@ -60,19 +61,7 @@ export default function Home() {
           <p className="mt-3 text-slate-soft max-w-sm mx-auto">
             Get 10% off your first order. New products, ingredient deep-dives, and workshop stories.
           </p>
-          <form className="mt-6 max-w-md mx-auto flex gap-3">
-            <input
-              type="email"
-              placeholder="Your email address"
-              className="flex-1 px-4 py-2.5 rounded-md border border-input bg-white text-sm text-slate placeholder:text-slate-muted focus:outline-none focus:ring-2 focus:ring-sage"
-            />
-            <button
-              type="submit"
-              className="px-5 py-2.5 rounded-md bg-sage hover:bg-sage-dark text-white text-sm font-medium transition-colors"
-            >
-              Subscribe
-            </button>
-          </form>
+          <NewsletterForm />
         </div>
       </section>
     </>
