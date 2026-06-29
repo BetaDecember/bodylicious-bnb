@@ -1,8 +1,14 @@
+import type { Metadata } from "next"
 import { listProducts, listCategories } from "@/lib/products"
 import { ProductCard } from "@/components/shop/product-card"
 import { CategoryFilter } from "@/components/shop/category-filter"
 import { Pagination } from "@/components/shop/pagination"
 import type { StoreProductCategory } from "@/lib/types"
+
+export const metadata: Metadata = {
+  title: "Shop",
+  description: "Browse handcrafted, paraben-free bath and body products from the hills of Sikkim.",
+}
 
 const PRODUCTS_PER_PAGE = 12
 

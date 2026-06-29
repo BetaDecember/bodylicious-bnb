@@ -1,10 +1,34 @@
 import { notFound } from "next/navigation"
 import Link from "next/link"
+import type { Metadata } from "next"
 import { getProductByHandle, getRelatedProducts } from "@/lib/products"
 import { Breadcrumb } from "@/components/shared/breadcrumb"
 import { ProductGallery } from "@/components/products/product-gallery"
 import { AddToCart } from "@/components/products/add-to-cart"
 import { ProductCard } from "@/components/shop/product-card"
+
+export async function generateMetadata(props: {
+  params: Promise<{ handle: string }>
+}): Promise<Metadata> {
+  const params = await props.params
+  const product = await getProductByHandle(params.handle)
+  if (!product) return {}
+
+  return {
+    title: product.title,
+    description: product.description,
+    openGraph: {
+      title: product.title,
+      description: product.description,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: product.title,
+      description: product.description,
+    },
+  }
+}
 
 export default async function ProductPage(props: {
   params: Promise<{ handle: string }>

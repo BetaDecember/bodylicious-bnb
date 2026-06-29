@@ -1,9 +1,21 @@
 import { NextResponse } from "next/server"
 import { Resend } from "resend"
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+const apiKey = process.env.RESEND_API_KEY
+
+if (!apiKey) {
+  console.warn("RESEND_API_KEY is not set. Newsletter signup will fail.")
+}
+
+const resend = new Resend(apiKey)
 
 export async function POST(request: Request) {
+  if (!apiKey) {
+    return NextResponse.json(
+      { error: "Email service is not configured. Please try again later." },
+      { status: 503 }
+    )
+  }
   try {
     const { email } = await request.json()
 

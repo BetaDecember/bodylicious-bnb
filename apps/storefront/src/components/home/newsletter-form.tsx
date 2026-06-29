@@ -38,7 +38,11 @@ export function NewsletterForm() {
         <p className="text-sm text-sage font-medium w-full">{message}</p>
       ) : (
         <>
+          <label htmlFor="newsletter-email" className="sr-only">
+            Email address
+          </label>
           <input
+            id="newsletter-email"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}

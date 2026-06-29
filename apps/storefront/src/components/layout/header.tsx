@@ -1,10 +1,16 @@
 import Link from "next/link"
 import { ShoppingBag, Search, Menu, User } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
 
 const navLinks = [
   { href: "/shop", label: "Shop" },
-  { href: "/journal", label: "Journal" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ]
@@ -15,9 +21,29 @@ export function Header() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Mobile menu */}
-          <Button variant="ghost" size="icon" className="lg:hidden -ml-2">
-            <Menu className="h-5 w-5" />
-          </Button>
+          <Sheet>
+            <SheetTrigger
+              render={<Button variant="ghost" size="icon" className="lg:hidden -ml-2" aria-label="Open menu" />}
+            >
+              <Menu className="h-5 w-5" />
+            </SheetTrigger>
+            <SheetContent side="left">
+              <SheetHeader>
+                <SheetTitle>Menu</SheetTitle>
+              </SheetHeader>
+              <nav className="flex flex-col gap-1 px-4">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="block py-2.5 text-sm text-slate hover:text-sage transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </nav>
+            </SheetContent>
+          </Sheet>
 
           {/* Logo */}
           <Link href="/" className="font-heading text-xl font-semibold text-slate tracking-tight">
@@ -40,13 +66,13 @@ export function Header() {
 
           {/* Actions */}
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" className="hidden sm:inline-flex">
+            <Button variant="ghost" size="icon" className="hidden sm:inline-flex" aria-label="Search">
               <Search className="h-5 w-5" />
             </Button>
-            <Button variant="ghost" size="icon">
+            <Button variant="ghost" size="icon" aria-label="Account">
               <User className="h-5 w-5" />
             </Button>
-            <Button variant="ghost" size="icon" className="relative">
+            <Button variant="ghost" size="icon" className="relative" aria-label="Shopping cart">
               <ShoppingBag className="h-5 w-5" />
               <span className="absolute -top-1 -right-1 bg-clay text-white text-[10px] font-medium rounded-full w-4 h-4 flex items-center justify-center">
                 0

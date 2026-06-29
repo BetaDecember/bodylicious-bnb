@@ -1,5 +1,10 @@
+import type { Metadata } from "next"
 import { Hero } from "@/components/home/hero"
 import { NewsletterForm } from "@/components/home/newsletter-form"
+
+export const metadata: Metadata = {
+  title: "Bodylicious BnB — Foraged, milled, and mountain-poured.",
+}
 
 export default function Home() {
   return (

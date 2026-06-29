@@ -24,7 +24,7 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
         ) : (
           <div className="text-center p-8">
             <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-sage-light/40 flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-sage">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-sage">
                 <path d="M16 10a4 4 0 0 1-8 0"/>
                 <path d="M3.103 6.034h17.794"/>
                 <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/>

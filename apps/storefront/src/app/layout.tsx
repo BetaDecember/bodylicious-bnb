@@ -15,12 +15,21 @@ const fraunces = Fraunces({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://storefront-omega-lake.vercel.app"),
   title: {
     default: "Bodylicious BnB — Foraged, milled, and mountain-poured.",
     template: "%s — Bodylicious BnB",
   },
   description:
     "Handcrafted, paraben-free, eco-friendly bath and body products from the hills of Sikkim.",
+  openGraph: {
+    siteName: "Bodylicious BnB",
+    type: "website",
+    locale: "en_IN",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 }
 
 export default function RootLayout({
