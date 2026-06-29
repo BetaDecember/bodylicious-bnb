@@ -230,3 +230,17 @@ export async function listProducts(params: ProductListParams = {}): Promise<Prod
 export async function listCategories(): Promise<CategoryListResponse> {
   return { product_categories: CATEGORIES }
 }
+
+export async function getProductByHandle(handle: string): Promise<StoreProduct | null> {
+  return PRODUCTS.find((p) => p.handle === handle) ?? null
+}
+
+export async function getRelatedProducts(
+  productId: string,
+  categoryHandle: string,
+  limit = 4,
+): Promise<StoreProduct[]> {
+  return PRODUCTS.filter(
+    (p) => p.id !== productId && p.categories.some((c) => c.handle === categoryHandle),
+  ).slice(0, limit)
+}
