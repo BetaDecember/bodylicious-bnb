@@ -1,8 +1,7 @@
 import type { Metadata } from "next"
 import { Inter, Fraunces } from "next/font/google"
 import "./globals.css"
-import { Header } from "@/components/layout/header"
-import { Footer } from "@/components/layout/footer"
+import { CartShell } from "@/components/cart/cart-shell"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -43,9 +42,9 @@ export default function RootLayout({
       className={`${inter.variable} ${fraunces.variable}`}
     >
       <body className="min-h-dvh flex flex-col bg-oatmeal">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <CartShell>
+          {children}
+        </CartShell>
       </body>
     </html>
   )

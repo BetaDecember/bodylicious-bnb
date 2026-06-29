@@ -2,23 +2,21 @@
 
 import { useState } from "react"
 import { cn } from "@/lib/utils"
-
-interface Variant {
-  id: string
-  title: string
-  prices: { amount: number; currency_code: string }[]
-}
+import { useCart } from "@/lib/cart-context"
+import type { StoreProduct, StoreProductVariant } from "@/lib/types"
 
 interface AddToCartProps {
-  variants: Variant[]
+  product: StoreProduct
+  variants: StoreProductVariant[]
 }
 
-export function AddToCart({ variants }: AddToCartProps) {
-  const [selectedVariant, setSelectedVariant] = useState(0)
+export function AddToCart({ product, variants }: AddToCartProps) {
+  const [selectedVariantIndex, setSelectedVariantIndex] = useState(0)
   const [quantity, setQuantity] = useState(1)
+  const { addItem } = useCart()
 
-  const variant = variants[selectedVariant]
-  const price = variant?.prices[0]
+  const variant = variants[selectedVariantIndex]
+  const price = variant?.prices?.[0]
   const formattedPrice = price
     ? new Intl.NumberFormat("en-IN", {
         style: "currency",
@@ -28,6 +26,12 @@ export function AddToCart({ variants }: AddToCartProps) {
     : null
 
   const hasMultipleVariants = variants.length > 1
+
+  const handleAddToCart = () => {
+    if (variant) {
+      addItem(product, variant, quantity)
+    }
+  }
 
   return (
     <div className="space-y-5">
@@ -40,10 +44,10 @@ export function AddToCart({ variants }: AddToCartProps) {
             {variants.map((v, i) => (
               <button
                 key={v.id}
-                onClick={() => setSelectedVariant(i)}
+                onClick={() => setSelectedVariantIndex(i)}
                 className={cn(
                   "px-4 py-2.5 rounded-lg border text-sm font-medium transition-all",
-                  i === selectedVariant
+                  i === selectedVariantIndex
                     ? "border-sage bg-sage/10 text-sage"
                     : "border-stone text-slate-soft hover:border-slate-muted hover:text-slate"
                 )}
@@ -88,6 +92,7 @@ export function AddToCart({ variants }: AddToCartProps) {
         )}
         <button
           type="button"
+          onClick={handleAddToCart}
           className="flex-1 h-12 rounded-lg bg-sage hover:bg-sage-dark text-white font-medium transition-colors disabled:opacity-50"
         >
           Add to Cart

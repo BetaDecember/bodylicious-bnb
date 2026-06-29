@@ -75,7 +75,7 @@ export default async function ProductPage(props: {
           </h1>
 
           <div className="mt-6">
-            <AddToCart variants={product.variants} />
+            <AddToCart product={product} variants={product.variants} />
           </div>
 
           <div className="mt-8 border-t border-stone pt-6">

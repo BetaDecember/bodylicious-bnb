@@ -1,3 +1,9 @@
+export interface StoreProductVariant {
+  id: string
+  title: string
+  prices: { amount: number; currency_code: string }[]
+}
+
 export interface StoreProduct {
   id: string
   title: string
@@ -7,11 +13,7 @@ export interface StoreProduct {
   images: { url: string }[]
   categories: { id: string; name: string; handle: string }[]
   collection: { id: string; title: string; handle: string } | null
-  variants: {
-    id: string
-    title: string
-    prices: { amount: number; currency_code: string }[]
-  }[]
+  variants: StoreProductVariant[]
 }
 
 export interface StoreProductCategory {

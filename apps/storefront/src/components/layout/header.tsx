@@ -1,3 +1,5 @@
+"use client"
+
 import Link from "next/link"
 import { ShoppingBag, Search, Menu, User } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -8,6 +10,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
+import { useCart } from "@/lib/cart-context"
 
 const navLinks = [
   { href: "/shop", label: "Shop" },
@@ -16,6 +19,8 @@ const navLinks = [
 ]
 
 export function Header() {
+  const { totalItems, openCart } = useCart()
+
   return (
     <header className="sticky top-0 z-50 bg-oatmeal/95 backdrop-blur-sm border-b border-stone">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -72,11 +77,19 @@ export function Header() {
             <Button variant="ghost" size="icon" aria-label="Account">
               <User className="h-5 w-5" />
             </Button>
-            <Button variant="ghost" size="icon" className="relative" aria-label="Shopping cart">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="relative"
+              aria-label={`Shopping cart, ${totalItems} items`}
+              onClick={openCart}
+            >
               <ShoppingBag className="h-5 w-5" />
-              <span className="absolute -top-1 -right-1 bg-clay text-white text-[10px] font-medium rounded-full w-4 h-4 flex items-center justify-center">
-                0
-              </span>
+              {totalItems > 0 && (
+                <span className="absolute -top-1 -right-1 bg-clay text-white text-[10px] font-medium rounded-full w-4 h-4 flex items-center justify-center">
+                  {totalItems > 99 ? "99+" : totalItems}
+                </span>
+              )}
             </Button>
           </div>
         </div>
