@@ -1,8 +1,10 @@
 # Bodylicious BnB
 
-**Handcrafted bath & body store**
+**Handcrafted bath & body store from the hills of Sikkim**
 
 > Foraged, milled, and mountain-poured.
+
+
 
 ## Quick Start
 
