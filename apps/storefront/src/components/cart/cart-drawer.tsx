@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import Image from "next/image"
+import { motion, AnimatePresence } from "motion/react"
 import { useCart } from "@/lib/cart-context"
 import {
   Sheet,
@@ -10,6 +11,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet"
 import { ShippingProgress } from "@/components/cart/shipping-progress"
+import { toast } from "sonner"
 
 export function CartDrawer() {
   const { items, totalItems, subtotal, currencyCode, freeShippingThreshold, removeItem, updateQuantity, isOpen, closeCart } = useCart()
@@ -54,8 +56,17 @@ export function CartDrawer() {
               <ShippingProgress subtotal={subtotal} currencyCode={currencyCode} freeShippingThreshold={freeShippingThreshold} />
 
               <ul className="divide-y divide-stone mt-4">
-                {items.map((item) => (
-                  <li key={item.variantId} className="py-4 flex gap-4">
+                <AnimatePresence mode="popLayout">
+                  {items.map((item) => (
+                    <motion.li
+                      key={item.variantId}
+                      layout
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -20, height: 0, marginTop: 0, marginBottom: 0 }}
+                      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                      className="py-4 flex gap-4"
+                    >
                     <div className="w-16 h-16 rounded-lg bg-stone flex-shrink-0 overflow-hidden flex items-center justify-center">
                       {item.thumbnail ? (
                         <Image
@@ -85,18 +96,25 @@ export function CartDrawer() {
                         <p className="text-xs text-slate-muted mt-0.5">{item.variantTitle}</p>
                       )}
                       <div className="flex items-center justify-between mt-2">
-                        <div className="flex items-center gap-1 border border-stone rounded-md">
+                        <div className="flex items-center gap-1 border border-stone rounded-full">
                           <button
                             onClick={() => updateQuantity(item.variantId, item.quantity - 1)}
-                            className="w-7 h-7 flex items-center justify-center text-slate-muted hover:text-slate transition-colors"
+                            className="w-7 h-7 flex items-center justify-center text-slate-muted hover:text-slate transition-colors rounded-full"
                             aria-label={`Decrease quantity of ${item.title}`}
                           >
                             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/></svg>
                           </button>
                           <span className="w-7 text-center text-sm text-slate">{item.quantity}</span>
                           <button
-                            onClick={() => updateQuantity(item.variantId, item.quantity + 1)}
-                            className="w-7 h-7 flex items-center justify-center text-slate-muted hover:text-slate transition-colors"
+                            onClick={() => {
+                              updateQuantity(item.variantId, item.quantity + 1)
+                              if (item.quantity + 1 === 1) {
+                                toast.success("Added to bag", {
+                                  description: `${item.title} added to your bag.`,
+                                })
+                              }
+                            }}
+                            className="w-7 h-7 flex items-center justify-center text-slate-muted hover:text-slate transition-colors rounded-full"
                             aria-label={`Increase quantity of ${item.title}`}
                           >
                             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
@@ -106,14 +124,20 @@ export function CartDrawer() {
                       </div>
                     </div>
                     <button
-                      onClick={() => removeItem(item.variantId)}
+                      onClick={() => {
+                        removeItem(item.variantId)
+                        toast.success("Removed from bag", {
+                          description: `${item.title} has been removed.`,
+                        })
+                      }}
                       className="self-start text-slate-muted hover:text-clay transition-colors"
                       aria-label={`Remove ${item.title}`}
                     >
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
                     </button>
-                  </li>
-                ))}
+                    </motion.li>
+                  ))}
+                </AnimatePresence>
               </ul>
             </div>
 

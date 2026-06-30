@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useState } from "react"
 import { useSearchParams } from "next/navigation"
 import Link from "next/link"
+import { motion } from "motion/react"
 import { getOrder } from "@/lib/orders"
 import type { Order } from "@/lib/types"
 
@@ -59,15 +60,39 @@ function ConfirmationContent() {
     <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12 md:py-20">
       {/* Success header */}
       <div className="text-center mb-10">
-        <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-sage/20 flex items-center justify-center">
+        <motion.div
+          initial={{ scale: 0, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="w-16 h-16 mx-auto mb-4 rounded-full bg-sage/20 flex items-center justify-center"
+        >
           <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-sage"><path d="M20 6 9 17l-5-5"/></svg>
-        </div>
-        <h1 className="font-heading text-3xl text-slate mb-2">Order Confirmed!</h1>
-        <p className="text-slate-soft">Thank you for your order. We&apos;ll send you a confirmation shortly.</p>
+        </motion.div>
+        <motion.h1
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="font-heading text-3xl text-slate mb-2"
+        >
+          Order Confirmed!
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          className="text-slate-soft"
+        >
+          Thank you for your order. We&apos;ll send you a confirmation shortly.
+        </motion.p>
       </div>
 
       {/* Order details card */}
-      <div className="rounded-xl border border-stone bg-white overflow-hidden">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+        className="rounded-xl border border-stone bg-white overflow-hidden"
+      >
         {/* Order header */}
         <div className="px-6 py-4 border-b border-stone bg-stone/30">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
@@ -146,7 +171,7 @@ function ConfirmationContent() {
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* What's next */}
       <div className="mt-8 rounded-lg bg-sage-light/30 border border-sage/20 px-6 py-4">

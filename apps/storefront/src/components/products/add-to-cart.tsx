@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { cn } from "@/lib/utils"
 import { useCart } from "@/lib/cart-context"
+import { toast } from "sonner"
 import type { StoreProduct, StoreProductVariant } from "@/lib/types"
 
 interface AddToCartProps {
@@ -13,6 +14,7 @@ interface AddToCartProps {
 export function AddToCart({ product, variants }: AddToCartProps) {
   const [selectedVariantIndex, setSelectedVariantIndex] = useState(0)
   const [quantity, setQuantity] = useState(1)
+  const [justAdded, setJustAdded] = useState(false)
   const { addItem } = useCart()
 
   const variant = variants[selectedVariantIndex]
@@ -30,6 +32,11 @@ export function AddToCart({ product, variants }: AddToCartProps) {
   const handleAddToCart = () => {
     if (variant) {
       addItem(product, variant, quantity)
+      setJustAdded(true)
+      toast.success("Added to bag", {
+        description: `${product.title}${hasMultipleVariants ? ` (${variant.title})` : ""} × ${quantity}`,
+      })
+      setTimeout(() => setJustAdded(false), 2000)
     }
   }
 
@@ -46,7 +53,7 @@ export function AddToCart({ product, variants }: AddToCartProps) {
                 key={v.id}
                 onClick={() => setSelectedVariantIndex(i)}
                 className={cn(
-                  "px-4 py-2.5 rounded-lg border text-sm font-medium transition-all",
+                  "px-4 py-2.5 rounded-full border text-sm font-medium transition-all duration-200",
                   i === selectedVariantIndex
                     ? "border-sage bg-sage/10 text-sage"
                     : "border-stone text-slate-soft hover:border-slate-muted hover:text-slate"
@@ -63,7 +70,7 @@ export function AddToCart({ product, variants }: AddToCartProps) {
         <label className="block text-sm font-medium text-slate mb-2">
           Quantity
         </label>
-        <div className="inline-flex items-center border border-stone rounded-lg">
+        <div className="inline-flex items-center border border-stone rounded-full">
           <button
             onClick={() => setQuantity((q) => Math.max(1, q - 1))}
             className="w-10 h-10 flex items-center justify-center text-slate-soft hover:text-slate transition-colors"
@@ -93,9 +100,23 @@ export function AddToCart({ product, variants }: AddToCartProps) {
         <button
           type="button"
           onClick={handleAddToCart}
-          className="flex-1 h-12 rounded-lg bg-sage hover:bg-sage-dark text-white font-medium transition-colors disabled:opacity-50"
+          className={cn(
+            "flex-1 h-12 rounded-full font-medium transition-all duration-300 active:scale-[0.98]",
+            justAdded
+              ? "bg-sage-dark text-white"
+              : "bg-sage hover:bg-sage-dark text-white hover:shadow-lg hover:shadow-sage/20"
+          )}
         >
-          Add to Cart
+          {justAdded ? (
+            <span className="inline-flex items-center gap-2">
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+              </svg>
+              Added!
+            </span>
+          ) : (
+            "Add to Cart"
+          )}
         </button>
       </div>
     </div>

@@ -1,6 +1,7 @@
 "use client"
 
 import { FormEvent, useState } from "react"
+import { PaperPlaneTilt } from "@phosphor-icons/react/dist/ssr"
 
 export function NewsletterForm() {
   const [email, setEmail] = useState("")
@@ -33,9 +34,9 @@ export function NewsletterForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-6 max-w-md mx-auto flex gap-3">
+    <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
       {status === "success" ? (
-        <p className="text-sm text-sage font-medium w-full">{message}</p>
+        <p className="text-sm text-sage font-medium w-full py-3">{message}</p>
       ) : (
         <>
           <label htmlFor="newsletter-email" className="sr-only">
@@ -48,19 +49,26 @@ export function NewsletterForm() {
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Your email address"
             required
-            className="flex-1 px-4 py-2.5 rounded-md border border-input bg-white text-sm text-slate placeholder:text-slate-muted focus:outline-none focus:ring-2 focus:ring-sage"
+            className="flex-1 px-5 py-3 rounded-xl border border-stone/60 bg-white/90 text-sm text-slate placeholder:text-slate-muted focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage/40 transition-all"
           />
           <button
             type="submit"
             disabled={status === "loading"}
-            className="px-5 py-2.5 rounded-md bg-sage hover:bg-sage-dark disabled:opacity-50 text-white text-sm font-medium transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-sage hover:bg-sage-dark disabled:opacity-50 text-white text-sm font-medium transition-all duration-300 hover:shadow-md hover:shadow-sage/20 active:scale-[0.98]"
           >
-            {status === "loading" ? "Sending..." : "Subscribe"}
+            {status === "loading" ? (
+              "Sending..."
+            ) : (
+              <>
+                Subscribe
+                <PaperPlaneTilt className="w-4 h-4" weight="fill" />
+              </>
+            )}
           </button>
         </>
       )}
       {status === "error" && (
-        <p className="text-sm text-clay mt-2 w-full">{message}</p>
+        <p className="text-sm text-clay mt-1 w-full">{message}</p>
       )}
     </form>
   )

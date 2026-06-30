@@ -9,7 +9,9 @@ export function CartShell({ children }: { children: React.ReactNode }) {
   return (
     <CartProvider>
       <Header />
-      <main className="flex-1">{children}</main>
+      {/* Spacer for fixed header — matches max header height */}
+      <div className="h-16 md:h-18" aria-hidden="true" />
+      <main className="flex-1 animate-page-in">{children}</main>
       <Footer />
       <CartDrawer />
     </CartProvider>

@@ -85,10 +85,10 @@ export default function CartPage() {
                     </p>
                   </div>
                   <div className="flex items-center justify-between mt-3">
-                    <div className="flex items-center gap-1 border border-stone rounded-md">
+                    <div className="flex items-center gap-1 border border-stone rounded-full">
                       <button
                         onClick={() => updateQuantity(item.variantId, item.quantity - 1)}
-                        className="w-8 h-8 flex items-center justify-center text-slate-muted hover:text-slate transition-colors"
+                        className="w-8 h-8 flex items-center justify-center text-slate-muted hover:text-slate transition-colors rounded-full"
                         aria-label={`Decrease quantity of ${item.title}`}
                       >
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/></svg>
@@ -96,7 +96,7 @@ export default function CartPage() {
                       <span className="w-8 text-center text-sm text-slate">{item.quantity}</span>
                       <button
                         onClick={() => updateQuantity(item.variantId, item.quantity + 1)}
-                        className="w-8 h-8 flex items-center justify-center text-slate-muted hover:text-slate transition-colors"
+                        className="w-8 h-8 flex items-center justify-center text-slate-muted hover:text-slate transition-colors rounded-full"
                         aria-label={`Increase quantity of ${item.title}`}
                       >
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>

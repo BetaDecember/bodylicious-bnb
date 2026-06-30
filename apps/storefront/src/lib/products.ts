@@ -19,8 +19,11 @@ const PRODUCTS: StoreProduct[] = [
     title: "Himalayan Lavender Bar Soap",
     handle: "himalayan-lavender-bar-soap",
     description: "Cold-processed with lavender grown in the Sikkim hills. Calming, antibacterial, and gentle on sensitive skin.",
-    thumbnail: null,
-    images: [],
+    thumbnail: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600&h=750&fit=crop",
+    images: [
+      { url: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&h=800&fit=crop" },
+      { url: "https://images.unsplash.com/photo-1607006344380-f02093e93043?w=800&h=800&fit=crop" },
+    ],
     categories: [CATEGORIES[0]],
     collection: null,
     variants: [
@@ -33,8 +36,10 @@ const PRODUCTS: StoreProduct[] = [
     title: "Rhododendron & Honey Soap",
     handle: "rhododendron-honey-soap",
     description: "Made with wild rhododendron nectar and raw honey from local apiaries. Rich, moisturising, and gently exfoliating.",
-    thumbnail: null,
-    images: [],
+    thumbnail: "https://images.unsplash.com/photo-1607006344380-f02093e93043?w=600&h=750&fit=crop",
+    images: [
+      { url: "https://images.unsplash.com/photo-1607006344380-f02093e93043?w=800&h=800&fit=crop" },
+    ],
     categories: [CATEGORIES[0]],
     collection: null,
     variants: [
@@ -47,8 +52,10 @@ const PRODUCTS: StoreProduct[] = [
     title: "Charcoal & Neem Clarifying Soap",
     handle: "charcoal-neem-soap",
     description: "Activated charcoal and neem oil deeply cleanse without stripping. Ideal for oily and acne-prone skin.",
-    thumbnail: null,
-    images: [],
+    thumbnail: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=600&h=750&fit=crop",
+    images: [
+      { url: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800&h=800&fit=crop" },
+    ],
     categories: [CATEGORIES[0]],
     collection: null,
     variants: [
@@ -60,8 +67,10 @@ const PRODUCTS: StoreProduct[] = [
     title: "Oatmeal & Milk Gentle Soap",
     handle: "oatmeal-milk-soap",
     description: "Finely ground oats and milk create a creamy, soothing lather. Perfect for dry and sensitive skin.",
-    thumbnail: null,
-    images: [],
+    thumbnail: "https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=600&h=750&fit=crop",
+    images: [
+      { url: "https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=800&h=800&fit=crop" },
+    ],
     categories: [CATEGORIES[0]],
     collection: null,
     variants: [
@@ -74,8 +83,10 @@ const PRODUCTS: StoreProduct[] = [
     title: "Turmeric & Sandalwood Brightening Soap",
     handle: "turmeric-sandalwood-soap",
     description: "Wild turmeric and sandalwood powder gently brighten and even skin tone. A mountain wellness essential.",
-    thumbnail: null,
-    images: [],
+    thumbnail: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600&h=750&fit=crop",
+    images: [
+      { url: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=800&h=800&fit=crop" },
+    ],
     categories: [CATEGORIES[0]],
     collection: null,
     variants: [
@@ -87,8 +98,10 @@ const PRODUCTS: StoreProduct[] = [
     title: "Shea & Calendula Body Butter",
     handle: "shea-calendula-body-butter",
     description: "Whipped shea butter infused with calendula petals grown in our garden. Deeply moisturising with a delicate floral scent.",
-    thumbnail: null,
-    images: [],
+    thumbnail: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=600&h=750&fit=crop",
+    images: [
+      { url: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=800&h=800&fit=crop" },
+    ],
     categories: [CATEGORIES[1]],
     collection: null,
     variants: [
@@ -101,8 +114,10 @@ const PRODUCTS: StoreProduct[] = [
     title: "Cocoa & Coconut Whipped Butter",
     handle: "cocoa-coconut-whipped-butter",
     description: "Raw cocoa butter and virgin coconut oil whipped to a light, airy texture. Rich in antioxidants, smells like paradise.",
-    thumbnail: null,
-    images: [],
+    thumbnail: "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?w=600&h=750&fit=crop",
+    images: [
+      { url: "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?w=800&h=800&fit=crop" },
+    ],
     categories: [CATEGORIES[1]],
     collection: null,
     variants: [
@@ -115,8 +130,10 @@ const PRODUCTS: StoreProduct[] = [
     title: "Mango & Honey Body Butter",
     handle: "mango-honey-body-butter",
     description: "Mango butter blended with mountain honey for intense hydration. Non-greasy, fast-absorbing, and subtly sweet.",
-    thumbnail: null,
-    images: [],
+    thumbnail: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600&h=750&fit=crop",
+    images: [
+      { url: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=800&h=800&fit=crop" },
+    ],
     categories: [CATEGORIES[1]],
     collection: null,
     variants: [
@@ -128,8 +145,10 @@ const PRODUCTS: StoreProduct[] = [
     title: "Bhringraj & Amla Hair Oil",
     handle: "bhringraj-amla-hair-oil",
     description: "Cold-pressed bhringraj and amla oils steeped with mountain herbs. Strengthens roots, reduces hair fall, promotes growth.",
-    thumbnail: null,
-    images: [],
+    thumbnail: "https://images.unsplash.com/photo-1526947425960-945c6e72858f?w=600&h=750&fit=crop",
+    images: [
+      { url: "https://images.unsplash.com/photo-1526947425960-945c6e72858f?w=800&h=800&fit=crop" },
+    ],
     categories: [CATEGORIES[2]],
     collection: null,
     variants: [
@@ -142,8 +161,10 @@ const PRODUCTS: StoreProduct[] = [
     title: "Shikakai & Reetha Hair Wash",
     handle: "shikakai-reetha-hair-wash",
     description: "Traditional Ayurvedic hair cleanser made from shikakai and reetha pods. Chemical-free, gentle, and leaves hair silky.",
-    thumbnail: null,
-    images: [],
+    thumbnail: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=600&h=750&fit=crop",
+    images: [
+      { url: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=800&h=800&fit=crop" },
+    ],
     categories: [CATEGORIES[2]],
     collection: null,
     variants: [
@@ -156,8 +177,10 @@ const PRODUCTS: StoreProduct[] = [
     title: "Hibiscus & Fenugreek Hair Mask",
     handle: "hibiscus-fenugreek-hair-mask",
     description: "Dried hibiscus flowers and fenugreek ground into a nourishing hair mask. Restores shine and bounce to dull hair.",
-    thumbnail: null,
-    images: [],
+    thumbnail: "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=600&h=750&fit=crop",
+    images: [
+      { url: "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=800&h=800&fit=crop" },
+    ],
     categories: [CATEGORIES[2]],
     collection: null,
     variants: [
@@ -169,8 +192,10 @@ const PRODUCTS: StoreProduct[] = [
     title: "Mountain Wellness Gift Set",
     handle: "mountain-wellness-gift-set",
     description: "A curated gift set with Lavender Soap, Shea Body Butter, and Bhringraj Hair Oil. Wrapped in handwoven khadi cloth.",
-    thumbnail: null,
-    images: [],
+    thumbnail: "https://images.unsplash.com/photo-1513519245088-0e12902e35ca?w=600&h=750&fit=crop",
+    images: [
+      { url: "https://images.unsplash.com/photo-1513519245088-0e12902e35ca?w=800&h=800&fit=crop" },
+    ],
     categories: [CATEGORIES[3]],
     collection: null,
     variants: [
@@ -182,8 +207,10 @@ const PRODUCTS: StoreProduct[] = [
     title: "Bath Ritual Gift Set",
     handle: "bath-ritual-gift-set",
     description: "Three artisanal soaps (Lavender, Turmeric-Sandalwood, Oatmeal-Milk) with a loofah and a beeswax candle.",
-    thumbnail: null,
-    images: [],
+    thumbnail: "https://images.unsplash.com/photo-1549488344-cbb6c34cf1ac?w=600&h=750&fit=crop",
+    images: [
+      { url: "https://images.unsplash.com/photo-1549488344-cbb6c34cf1ac?w=800&h=800&fit=crop" },
+    ],
     categories: [CATEGORIES[3]],
     collection: null,
     variants: [
@@ -195,8 +222,10 @@ const PRODUCTS: StoreProduct[] = [
     title: "Complete Body Care Gift Set",
     handle: "complete-body-care-gift-set",
     description: "Everything you need: Lavender Soap, Cocoa Body Butter, Hair Oil, and a handwoven cotton pouch.",
-    thumbnail: null,
-    images: [],
+    thumbnail: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=750&fit=crop",
+    images: [
+      { url: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=800&fit=crop" },
+    ],
     categories: [CATEGORIES[3]],
     collection: null,
     variants: [

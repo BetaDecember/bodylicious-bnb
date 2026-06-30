@@ -1,16 +1,19 @@
 import type { Metadata } from "next"
-import { Inter, Fraunces } from "next/font/google"
+import { DM_Sans, Fraunces } from "next/font/google"
 import "./globals.css"
 import { CartShell } from "@/components/cart/cart-shell"
+import { Toaster } from "sonner"
 
-const inter = Inter({
+const dmSans = DM_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
+  weight: ["400", "500", "600", "700"],
 })
 
 const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-heading",
+  weight: ["400", "500", "600", "700"],
 })
 
 export const metadata: Metadata = {
@@ -39,12 +42,25 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${fraunces.variable}`}
+      className={`${dmSans.variable} ${fraunces.variable}`}
     >
       <body className="min-h-dvh flex flex-col bg-oatmeal">
         <CartShell>
           {children}
         </CartShell>
+        <Toaster
+          position="bottom-right"
+          toastOptions={{
+            style: {
+              background: "#FAF8F5",
+              border: "1px solid #E8E5E0",
+              color: "#2C302E",
+              fontFamily: "var(--font-sans)",
+            },
+          }}
+          richColors
+          closeButton
+        />
       </body>
     </html>
   )
