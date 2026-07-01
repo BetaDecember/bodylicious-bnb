@@ -1,7 +1,10 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
 import { Reveal } from "@/components/motion/reveal"
+
+
 
 export default function SearchPage() {
   const [query, setQuery] = useState("")
@@ -62,7 +65,7 @@ export default function SearchPage() {
               {results.length > 0 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {results.map((product) => (
-                    <a
+                    <Link
                       key={product.handle}
                       href={`/products/${product.handle}`}
                       className="group p-5 bg-white rounded-2xl border border-stone/50 hover:border-sage/30 hover:shadow-md transition-all duration-300"
@@ -74,7 +77,7 @@ export default function SearchPage() {
                         {product.name}
                       </h3>
                       <p className="mt-2 text-sm font-medium text-slate-muted">{product.price}</p>
-                    </a>
+                    </Link>
                   ))}
                 </div>
               ) : (

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { useCart } from "@/lib/cart-context"
 import { createOrder, SHIPPING_METHODS, PAYMENT_METHODS } from "@/lib/orders"
 import type { Address, ShippingMethod, PaymentMethod } from "@/lib/types"
+import Link from "next/link"
 import { AddressForm } from "@/components/checkout/address-form"
 import { ShippingMethodPicker } from "@/components/checkout/shipping-method"
 import { PaymentMethodPicker } from "@/components/checkout/payment-method"
@@ -27,12 +28,12 @@ export default function CheckoutPage() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 md:py-24 text-center">
         <h1 className="font-heading text-2xl text-slate mb-2">Your cart is empty</h1>
         <p className="text-slate-soft mb-6">Add some items before checking out.</p>
-        <a
+        <Link
           href="/shop"
           className="inline-flex items-center justify-center rounded-md px-6 py-3 text-sm font-medium bg-sage hover:bg-sage-dark text-white transition-colors"
         >
           Browse Shop
-        </a>
+        </Link>
       </div>
     )
   }

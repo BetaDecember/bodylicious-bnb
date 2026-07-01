@@ -1,8 +1,15 @@
 import Link from "next/link"
+import { ShoppingCartSimple } from "@phosphor-icons/react/dist/ssr"
 
 export default function NotFound() {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 md:py-32 text-center">
+      <ShoppingCartSimple
+        className="mx-auto mb-6 text-slate-muted opacity-40"
+        size={64}
+        weight="thin"
+        aria-hidden="true"
+      />
       <h1 className="font-heading text-6xl text-slate mb-4">404</h1>
       <p className="text-lg text-slate-soft mb-8">
         The page you&apos;re looking for doesn&apos;t exist.

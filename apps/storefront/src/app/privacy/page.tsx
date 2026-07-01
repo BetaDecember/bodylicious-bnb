@@ -1,5 +1,3 @@
-"use client"
-
 export default function PrivacyPage() {
   return (
     <>
@@ -18,7 +16,7 @@ export default function PrivacyPage() {
 
         <section className="py-16 md:py-24">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-            <div className="prose prose-slate max-w-none">
+            <div className="max-w-none">
               <p className="text-sm text-slate-muted">Last updated: June 2025</p>
 
               <p className="text-slate-soft leading-relaxed mt-6">
@@ -74,7 +72,7 @@ export default function PrivacyPage() {
 
               <h2 className="font-heading text-2xl text-slate mt-10">Contact Us</h2>
               <p className="text-slate-soft leading-relaxed">
-                If you have any questions about this Privacy Policy, please contact us at hello@bodyliciousbnb.in.
+                If you have any questions about this Privacy Policy, please contact us at <a href="mailto:hello@bodyliciousbnb.in" className="text-sage hover:underline">hello@bodyliciousbnb.in</a>.
               </p>
             </div>
           </div>

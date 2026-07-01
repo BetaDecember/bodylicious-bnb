@@ -1,8 +1,11 @@
 "use client"
 
 import { useState, useRef, useEffect } from "react"
-import { ChevronDown } from "lucide-react"
+import { CaretDown } from "@phosphor-icons/react/dist/ssr"
 import { cn } from "@/lib/utils"
+import Link from "next/link"
+
+
 
 const faqs = [
   {
@@ -64,7 +67,7 @@ function FAQItem({
         className="w-full flex items-center justify-between px-6 py-5 text-left hover:bg-stone/30 transition-colors"
       >
         <span className="font-heading text-slate pr-4">{faq.q}</span>
-        <ChevronDown
+        <CaretDown
           className={cn(
             "h-5 w-5 text-sage shrink-0 transition-transform duration-300",
             isOpen && "rotate-180"
@@ -116,12 +119,12 @@ export default function FAQPage() {
 
             <div className="mt-16 text-center">
               <p className="text-slate-soft mb-4">Still have questions?</p>
-              <a
+              <Link
                 href="/contact"
                 className="inline-flex items-center px-6 py-3 text-sm font-semibold border-2 border-sage/20 text-sage hover:bg-sage/5 hover:border-sage/30 rounded-lg transition-all"
               >
                 Contact Us
-              </a>
+              </Link>
             </div>
           </div>
         </section>

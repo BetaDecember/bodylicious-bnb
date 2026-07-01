@@ -87,16 +87,18 @@ export default function CartPage() {
                   <div className="flex items-center justify-between mt-3">
                     <div className="flex items-center gap-1 border border-stone rounded-full">
                       <button
-                        onClick={() => updateQuantity(item.variantId, item.quantity - 1)}
-                        className="w-8 h-8 flex items-center justify-center text-slate-muted hover:text-slate transition-colors rounded-full"
+                        onClick={() => item.quantity > 1 && updateQuantity(item.variantId, item.quantity - 1)}
+                        disabled={item.quantity <= 1}
+                        className="w-8 h-8 flex items-center justify-center text-slate-muted hover:text-slate transition-colors rounded-full disabled:opacity-30 disabled:cursor-not-allowed"
                         aria-label={`Decrease quantity of ${item.title}`}
                       >
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/></svg>
                       </button>
                       <span className="w-8 text-center text-sm text-slate">{item.quantity}</span>
                       <button
-                        onClick={() => updateQuantity(item.variantId, item.quantity + 1)}
-                        className="w-8 h-8 flex items-center justify-center text-slate-muted hover:text-slate transition-colors rounded-full"
+                        onClick={() => item.quantity < 10 && updateQuantity(item.variantId, item.quantity + 1)}
+                        disabled={item.quantity >= 10}
+                        className="w-8 h-8 flex items-center justify-center text-slate-muted hover:text-slate transition-colors rounded-full disabled:opacity-30 disabled:cursor-not-allowed"
                         aria-label={`Increase quantity of ${item.title}`}
                       >
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
@@ -117,7 +119,9 @@ export default function CartPage() {
 
           <div className="mt-4 flex items-center justify-between">
             <button
-              onClick={clearCart}
+              onClick={() => {
+                if (window.confirm("Remove all items from your bag?")) clearCart()
+              }}
               className="text-sm text-slate-muted hover:text-clay transition-colors"
             >
               Clear Cart

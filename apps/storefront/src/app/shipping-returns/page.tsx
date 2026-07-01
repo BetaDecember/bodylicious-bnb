@@ -1,5 +1,3 @@
-"use client"
-
 export default function ShippingReturnsPage() {
   return (
     <>
@@ -18,7 +16,7 @@ export default function ShippingReturnsPage() {
 
         <section className="py-16 md:py-24">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-            <div className="prose prose-slate max-w-none">
+            <div className="max-w-none">
               <h2 className="font-heading text-2xl text-slate">Shipping</h2>
 
               <h3 className="font-heading text-lg text-slate mt-8">Standard Shipping</h3>
@@ -55,7 +53,7 @@ export default function ShippingReturnsPage() {
 
               <h3 className="font-heading text-lg text-slate mt-8">How to Initiate a Return</h3>
               <p className="text-slate-soft leading-relaxed">
-                Email us at hello@bodyliciousbnb.in with your order number and reason for return. We'll respond within 24 hours with instructions.
+                Email us at <a href="mailto:hello@bodyliciousbnb.in" className="text-sage hover:underline">hello@bodyliciousbnb.in</a> with your order number and reason for return. We'll respond within 24 hours with instructions.
               </p>
 
               <h3 className="font-heading text-lg text-slate mt-8">Refund Processing</h3>

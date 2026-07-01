@@ -20,7 +20,7 @@ export default function ShopLoading() {
 
           {/* Product grid skeleton */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
-            {[...Array(6)].map((_, i) => (
+            {[...Array(12)].map((_, i) => (
               <div key={i} className="rounded-2xl overflow-hidden border border-stone/50">
                 <div className="aspect-[4/5] bg-stone/50" />
                 <div className="p-5 space-y-3">

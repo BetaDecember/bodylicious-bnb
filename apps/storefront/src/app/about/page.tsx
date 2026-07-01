@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { Reveal } from "@/components/motion/reveal"
 
+
+
 export default function AboutPage() {
   return (
     <>

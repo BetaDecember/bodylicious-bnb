@@ -4,6 +4,8 @@ import { useState } from "react"
 import { Reveal } from "@/components/motion/reveal"
 import { PaperPlaneTilt } from "@phosphor-icons/react/dist/ssr"
 
+
+
 export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: "",

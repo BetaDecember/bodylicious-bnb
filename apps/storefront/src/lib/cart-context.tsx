@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react"
 import type { StoreProduct, StoreProductVariant } from "@/lib/types"
+import { FREE_SHIPPING_THRESHOLD, DEFAULT_CURRENCY } from "@/lib/constants"
 
 export interface CartItem {
   id: string
@@ -37,7 +38,6 @@ interface CartContextValue extends CartState {
 const CartContext = createContext<CartContextValue | null>(null)
 
 const CART_STORAGE_KEY = "bodylicious-cart"
-const FREE_SHIPPING_THRESHOLD = 999
 
 function loadCartFromStorage(): CartItem[] {
   if (typeof window === "undefined") return []
@@ -96,7 +96,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
             thumbnail: product.thumbnail ?? null,
             quantity,
             unitPrice: price?.amount ?? 0,
-            currencyCode: price?.currency_code?.toUpperCase() ?? "INR",
+            currencyCode: price?.currency_code?.toUpperCase() ?? DEFAULT_CURRENCY,
             productHandle: product.handle,
           },
         ]
@@ -135,7 +135,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       items,
       totalItems: items.reduce((sum, item) => sum + item.quantity, 0),
       subtotal: items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0),
-      currencyCode: items[0]?.currencyCode ?? "INR",
+      currencyCode: items[0]?.currencyCode ?? DEFAULT_CURRENCY,
       freeShippingThreshold: FREE_SHIPPING_THRESHOLD,
       addItem,
       removeItem,

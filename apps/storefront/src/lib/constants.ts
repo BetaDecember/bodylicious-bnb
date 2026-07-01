@@ -1,0 +1,3 @@
+export const FREE_SHIPPING_THRESHOLD = 999
+export const DEFAULT_CURRENCY = "INR"
+export const PRODUCTS_PER_PAGE = 12

@@ -1,3 +1,4 @@
+import { FREE_SHIPPING_THRESHOLD } from "./constants"
 import type { Order, OrderItem, Address, ShippingMethod, PaymentMethod } from "./types"
 
 const ORDERS_STORAGE_KEY = "bodylicious-orders"
@@ -96,7 +97,7 @@ export function createOrder(params: {
   paymentMethod: PaymentMethod
   subtotal: number
 }): Order {
-  const shippingCost = params.subtotal >= 999 ? 0 : params.shippingMethod.price
+  const shippingCost = params.subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : params.shippingMethod.price
   const total = params.subtotal + shippingCost
 
   const order: Order = {

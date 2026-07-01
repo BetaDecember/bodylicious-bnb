@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState, useEffect } from "react"
-import { ShoppingBag, Search, Menu, User } from "lucide-react"
+import { ShoppingBag, MagnifyingGlass, List, User } from "@phosphor-icons/react/dist/ssr"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
@@ -76,7 +76,7 @@ export function Header() {
             <SheetTrigger
               render={<Button variant="ghost" size="icon" className="lg:hidden -ml-2" aria-label="Open menu" />}
             >
-              <Menu className="h-5 w-5" />
+              <List className="h-5 w-5" />
             </SheetTrigger>
             <SheetContent side="left" className="w-72">
               <SheetHeader>
@@ -132,7 +132,7 @@ export function Header() {
           <div className="flex items-center gap-1">
             <Link href="/search">
               <Button variant="ghost" size="icon" className="hidden sm:inline-flex" aria-label="Search">
-                <Search className="h-5 w-5" />
+                <MagnifyingGlass className="h-5 w-5" />
               </Button>
             </Link>
             <Button variant="ghost" size="icon" className="hidden sm:inline-flex" aria-label="Account">

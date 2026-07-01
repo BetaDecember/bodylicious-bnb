@@ -98,8 +98,9 @@ export function CartDrawer() {
                       <div className="flex items-center justify-between mt-2">
                         <div className="flex items-center gap-1 border border-stone rounded-full">
                           <button
-                            onClick={() => updateQuantity(item.variantId, item.quantity - 1)}
-                            className="w-7 h-7 flex items-center justify-center text-slate-muted hover:text-slate transition-colors rounded-full"
+                            onClick={() => item.quantity > 1 && updateQuantity(item.variantId, item.quantity - 1)}
+                            disabled={item.quantity <= 1}
+                            className="w-7 h-7 flex items-center justify-center text-slate-muted hover:text-slate transition-colors rounded-full disabled:opacity-30 disabled:cursor-not-allowed"
                             aria-label={`Decrease quantity of ${item.title}`}
                           >
                             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/></svg>
@@ -107,6 +108,7 @@ export function CartDrawer() {
                           <span className="w-7 text-center text-sm text-slate">{item.quantity}</span>
                           <button
                             onClick={() => {
+                              if (item.quantity >= 10) return
                               updateQuantity(item.variantId, item.quantity + 1)
                               if (item.quantity + 1 === 1) {
                                 toast.success("Added to bag", {
@@ -114,7 +116,8 @@ export function CartDrawer() {
                                 })
                               }
                             }}
-                            className="w-7 h-7 flex items-center justify-center text-slate-muted hover:text-slate transition-colors rounded-full"
+                            disabled={item.quantity >= 10}
+                            className="w-7 h-7 flex items-center justify-center text-slate-muted hover:text-slate transition-colors rounded-full disabled:opacity-30 disabled:cursor-not-allowed"
                             aria-label={`Increase quantity of ${item.title}`}
                           >
                             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>

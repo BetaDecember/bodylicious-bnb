@@ -45,9 +45,6 @@ export default function Home() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate/80 via-slate/20 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-8 md:p-10">
-                  <span className="text-xs font-semibold text-sage-light tracking-wider uppercase">
-                    5 Products
-                  </span>
                   <h3 className="font-heading text-3xl md:text-4xl text-white mt-2">
                     Bar Soaps
                   </h3>
@@ -78,9 +75,6 @@ export default function Home() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate/70 via-slate/10 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
-                    <span className="text-xs font-semibold text-sage-light tracking-wider uppercase">
-                      3 Products
-                    </span>
                     <h3 className="font-heading text-2xl text-white mt-1">
                       Body Butters
                     </h3>
@@ -105,9 +99,6 @@ export default function Home() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate/70 via-slate/10 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
-                    <span className="text-xs font-semibold text-sage-light tracking-wider uppercase">
-                      3 Products
-                    </span>
                     <h3 className="font-heading text-2xl text-white mt-1">
                       Gift Sets
                     </h3>
@@ -189,7 +180,7 @@ export default function Home() {
               <Reveal key={feature.title} delay={0.1}>
                 <div
                   className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center ${
-                    index % 2 === 1 ? "lg:direction-rtl" : ""
+                    index % 2 === 1 ? "lg:rtl" : ""
                   }`}
                 >
                   {/* Image side */}
