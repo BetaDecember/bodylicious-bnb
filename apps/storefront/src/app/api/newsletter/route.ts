@@ -19,7 +19,14 @@ export async function POST(request: Request) {
     }
 
     const resend = new Resend(apiKey)
-    const audienceId = process.env.RESEND_AUDIENCE_ID || "bbbee16f-53a5-4fef-862c-f7e952e6be94"
+    const audienceId = process.env.RESEND_AUDIENCE_ID
+
+    if (!audienceId) {
+      return NextResponse.json(
+        { error: "Email service is not configured. Please try again later." },
+        { status: 503 }
+      )
+    }
 
     await resend.contacts.create({
       email,

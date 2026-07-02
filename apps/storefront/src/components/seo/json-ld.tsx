@@ -1,15 +1,10 @@
-"use client"
-
-import { usePathname } from "next/navigation"
-
 interface JSONLdProps {
   type: "website" | "product" | "organization" | "breadcrumb"
   data?: Record<string, unknown>
 }
 
 export function JSONLd({ type, data }: JSONLdProps) {
-  const pathname = usePathname()
-  const baseUrl = "https://storefront-omega-lake.vercel.app"
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://storefront-omega-lake.vercel.app"
 
   let jsonLd: Record<string, unknown> = {}
 

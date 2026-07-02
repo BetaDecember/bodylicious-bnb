@@ -3,35 +3,19 @@
 import { useState } from "react"
 import Link from "next/link"
 import { Reveal } from "@/components/motion/reveal"
+import { getAllProducts } from "@/lib/products"
+import { formatPrice } from "@/lib/utils"
 
-
+const allProducts = getAllProducts()
 
 export default function SearchPage() {
   const [query, setQuery] = useState("")
 
-  // Placeholder products for search
-  const allProducts = [
-    { name: "Himalayan Rose Bar Soap", handle: "himalayan-rose-bar-soap", category: "Bar Soaps", price: "₹349" },
-    { name: "Wild Mint & Eucalyptus Bar Soap", handle: "wild-mint-eucalyptus-bar-soap", category: "Bar Soaps", price: "₹329" },
-    { name: "Turmeric & Neem Bar Soap", handle: "turmeric-neem-bar-soap", category: "Bar Soaps", price: "₹299" },
-    { name: "Lavender Oat Bar Soap", handle: "lavender-oat-bar-soap", category: "Bar Soaps", price: "₹349" },
-    { name: "Charcoal & Tea Tree Bar Soap", handle: "charcoal-tea-tree-bar-soap", category: "Bar Soaps", price: "₹329" },
-    { name: "Shea & Cocoa Body Butter", handle: "shea-cocoa-body-butter", category: "Body Butters", price: "₹599" },
-    { name: "Mango Butter Body Cream", handle: "mango-butter-body-cream", category: "Body Butters", price: "₹549" },
-    { name: "Coconut & Almond Body Butter", handle: "coconut-almond-body-butter", category: "Body Butters", price: "₹579" },
-    { name: "Hibiscus Hair Oil", handle: "hibiscus-hair-oil", category: "Hair Care", price: "₹449" },
-    { name: "Rice Water Shampoo Bar", handle: "rice-water-shampoo-bar", category: "Hair Care", price: "₹279" },
-    { name: "Amla & Bhringraj Hair Mask", handle: "amla-bhringraj-hair-mask", category: "Hair Care", price: "₹399" },
-    { name: "Essentials Gift Set", handle: "essentials-gift-set", category: "Gift Sets", price: "₹1,299" },
-    { name: "Bridal Gift Set", handle: "bridal-gift-set", category: "Gift Sets", price: "₹2,499" },
-    { name: "Mini Sampler Set", handle: "mini-sampler-set", category: "Gift Sets", price: "₹699" },
-  ]
-
   const results = query.trim()
     ? allProducts.filter(
         (p) =>
-          p.name.toLowerCase().includes(query.toLowerCase()) ||
-          p.category.toLowerCase().includes(query.toLowerCase())
+          p.title.toLowerCase().includes(query.toLowerCase()) ||
+          p.categories.some((c) => c.name.toLowerCase().includes(query.toLowerCase()))
       )
     : []
 
@@ -47,13 +31,16 @@ export default function SearchPage() {
           </div>
 
           <div className="max-w-xl mx-auto mb-12">
+            <label htmlFor="search" className="sr-only">
+              Search products
+            </label>
             <input
+              id="search"
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search for soaps, butters, gift sets..."
               className="w-full px-6 py-4 text-lg bg-white border border-stone rounded-2xl text-slate placeholder:text-slate-muted focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage/50 transition-all shadow-sm"
-              autoFocus
             />
           </div>
 
@@ -66,17 +53,19 @@ export default function SearchPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {results.map((product) => (
                     <Link
-                      key={product.handle}
+                      key={product.id}
                       href={`/products/${product.handle}`}
                       className="group p-5 bg-white rounded-2xl border border-stone/50 hover:border-sage/30 hover:shadow-md transition-all duration-300"
                     >
                       <p className="text-xs font-medium text-sage uppercase tracking-wider mb-1">
-                        {product.category}
+                        {product.categories[0]?.name}
                       </p>
                       <h3 className="font-heading text-lg text-slate group-hover:text-sage transition-colors">
-                        {product.name}
+                        {product.title}
                       </h3>
-                      <p className="mt-2 text-sm font-medium text-slate-muted">{product.price}</p>
+                      <p className="mt-2 text-sm font-medium text-slate-muted">
+                        {formatPrice(product.variants[0]?.prices[0]?.amount ?? 0)}
+                      </p>
                     </Link>
                   ))}
                 </div>

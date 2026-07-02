@@ -21,11 +21,13 @@ export async function generateMetadata(props: {
       title: product.title,
       description: product.description,
       type: "website",
+      images: product.thumbnail ? [{ url: product.thumbnail, width: 600, height: 750, alt: product.title }] : [],
     },
     twitter: {
       card: "summary_large_image",
       title: product.title,
       description: product.description,
+      images: product.thumbnail ? [product.thumbnail] : [],
     },
   }
 }
@@ -88,14 +90,6 @@ export default async function ProductPage(props: {
             <div className="flex justify-between">
               <dt className="text-slate-muted">Handcrafted in</dt>
               <dd className="text-slate font-medium">Sikkim, India</dd>
-            </div>
-            <div className="flex justify-between">
-              <dt className="text-slate-muted">Paraben-free</dt>
-              <dd className="text-slate font-medium">Yes</dd>
-            </div>
-            <div className="flex justify-between">
-              <dt className="text-slate-muted">Eco-friendly packaging</dt>
-              <dd className="text-slate font-medium">Yes</dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-slate-muted">Ships from</dt>

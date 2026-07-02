@@ -234,6 +234,10 @@ const PRODUCTS: StoreProduct[] = [
   },
 ]
 
+export function getAllProducts(): StoreProduct[] {
+  return PRODUCTS
+}
+
 export async function listProducts(params: ProductListParams = {}): Promise<ProductListResponse> {
   const { limit = 12, offset = 0, category_id } = params
 
