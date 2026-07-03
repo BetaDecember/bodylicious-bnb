@@ -10,6 +10,8 @@ import { AddressForm } from "@/components/checkout/address-form"
 import { ShippingMethodPicker } from "@/components/checkout/shipping-method"
 import { PaymentMethodPicker } from "@/components/checkout/payment-method"
 import { OrderSummary } from "@/components/checkout/order-summary"
+import { DoubleBezel } from "@/components/ui/double-bezel"
+import { toast } from "sonner"
 
 type CheckoutStep = "address" | "shipping" | "payment"
 
@@ -43,7 +45,7 @@ export default function CheckoutPage() {
     setStep("shipping")
   }
 
-  const handlePlaceOrder = () => {
+  const handlePlaceOrder = async () => {
     if (!address) return
     setIsPlacing(true)
 
@@ -65,6 +67,12 @@ export default function CheckoutPage() {
       paymentMethod,
       subtotal,
     })
+
+    if (!order) {
+      toast.error("Failed to place order. Please try again.")
+      setIsPlacing(false)
+      return
+    }
 
     clearCart()
     router.push(`/checkout/confirmation?orderId=${order.id}`)
@@ -89,9 +97,13 @@ export default function CheckoutPage() {
           {steps.map((s, i) => {
             const isActive = s.id === step
             const isCompleted =
-              (s.id === "address" && address) ||
+              (s.id === "address" && step !== "address") ||
               (s.id === "shipping" && step === "payment") ||
-              (s.id === "payment" && false)
+              (s.id === "payment" && isPlacing)
+            const isClickable =
+              s.id === "address" ||
+              (s.id === "shipping" && address) ||
+              (s.id === "payment" && address && step !== "address")
             return (
               <li key={s.id} className="flex items-center gap-2 sm:gap-4">
                 {i > 0 && (
@@ -101,15 +113,16 @@ export default function CheckoutPage() {
                   onClick={() => {
                     if (s.id === "address") setStep("address")
                     if (s.id === "shipping" && address) setStep("shipping")
+                    if (s.id === "payment" && address) setStep("payment")
                   }}
-                  disabled={!address && s.id !== "address"}
+                  disabled={!isClickable}
                   className={`flex items-center gap-2 text-sm font-medium transition-colors ${
                     isActive
                       ? "text-sage"
                       : isCompleted
                       ? "text-slate"
                       : "text-slate-muted"
-                  } ${s.id !== "address" && !address ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}
+                  } ${!isClickable ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}
                 >
                   <span
                     className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-medium ${
@@ -193,7 +206,17 @@ export default function CheckoutPage() {
                   disabled={isPlacing}
                   className="rounded-lg bg-sage hover:bg-sage-dark text-white font-medium px-8 py-3 text-sm transition-colors disabled:opacity-50"
                 >
-                  {isPlacing ? "Placing Order..." : "Place Order"}
+                  {isPlacing ? (
+                    <span className="flex items-center gap-2">
+                      <svg className="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                      </svg>
+                      Placing Order...
+                    </span>
+                  ) : (
+                    "Place Order"
+                  )}
                 </button>
               </div>
             </section>
@@ -202,7 +225,8 @@ export default function CheckoutPage() {
 
         {/* Order summary sidebar */}
         <div className="lg:col-span-1">
-          <div className="sticky top-24">
+          <DoubleBezel className="sticky top-24">
+            <div className="bg-white p-0">
             <OrderSummary
               items={items}
               subtotal={subtotal}
@@ -210,7 +234,8 @@ export default function CheckoutPage() {
               currencyCode={currencyCode}
               freeShippingThreshold={freeShippingThreshold}
             />
-          </div>
+            </div>
+          </DoubleBezel>
         </div>
       </div>
     </div>

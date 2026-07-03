@@ -239,7 +239,7 @@ export function getAllProducts(): StoreProduct[] {
 }
 
 export async function listProducts(params: ProductListParams = {}): Promise<ProductListResponse> {
-  const { limit = 12, offset = 0, category_id } = params
+  const { limit = 12, offset = 0, category_id, order } = params
 
   let filtered = [...PRODUCTS]
 
@@ -247,6 +247,14 @@ export async function listProducts(params: ProductListParams = {}): Promise<Prod
     filtered = filtered.filter((p) =>
       p.categories.some((c) => category_id.includes(c.id))
     )
+  }
+
+  if (order === "price-asc") {
+    filtered.sort((a, b) => (a.variants[0]?.prices[0]?.amount ?? 0) - (b.variants[0]?.prices[0]?.amount ?? 0))
+  } else if (order === "price-desc") {
+    filtered.sort((a, b) => (b.variants[0]?.prices[0]?.amount ?? 0) - (a.variants[0]?.prices[0]?.amount ?? 0))
+  } else if (order === "newest") {
+    filtered.sort((a, b) => parseInt(b.id.split("_")[1]) - parseInt(a.id.split("_")[1]))
   }
 
   const count = filtered.length

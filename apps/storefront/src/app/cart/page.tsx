@@ -1,12 +1,16 @@
 "use client"
 
+import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { useCart } from "@/lib/cart-context"
+import { ShoppingBag } from "@phosphor-icons/react/dist/ssr"
 import { ShippingProgress } from "@/components/cart/shipping-progress"
+import { DoubleBezel } from "@/components/ui/double-bezel"
 
 export default function CartPage() {
   const { items, totalItems, subtotal, currencyCode, freeShippingThreshold, removeItem, updateQuantity, clearCart } = useCart()
+  const [confirmClear, setConfirmClear] = useState(false)
 
   const formatter = new Intl.NumberFormat("en-IN", {
     style: "currency",
@@ -18,11 +22,7 @@ export default function CartPage() {
     return (
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 md:py-24 text-center">
         <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-stone flex items-center justify-center">
-          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-slate-muted">
-            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
-            <path d="M3 6h18"/>
-            <path d="M16 10a4 4 0 0 1-8 0"/>
-          </svg>
+          <ShoppingBag className="w-7 h-7 text-slate-muted" weight="duotone" />
         </div>
         <h1 className="font-heading text-2xl text-slate mb-2">Your cart is empty</h1>
         <p className="text-slate-soft mb-6">Add something beautiful to get started.</p>
@@ -41,7 +41,6 @@ export default function CartPage() {
       <h1 className="font-heading text-3xl md:text-4xl text-slate mb-8">Shopping Bag</h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
-        {/* Cart items */}
         <div className="lg:col-span-2">
           <div className="mb-4">
             <ShippingProgress subtotal={subtotal} currencyCode={currencyCode} freeShippingThreshold={freeShippingThreshold} />
@@ -60,11 +59,7 @@ export default function CartPage() {
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-slate-muted">
-                      <path d="M16 10a4 4 0 0 1-8 0"/>
-                      <path d="M3.103 6.034h17.794"/>
-                      <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/>
-                    </svg>
+                    <ShoppingBag className="w-6 h-6 text-slate-muted" weight="duotone" />
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
@@ -118,14 +113,33 @@ export default function CartPage() {
           </ul>
 
           <div className="mt-4 flex items-center justify-between">
-            <button
-              onClick={() => {
-                if (window.confirm("Remove all items from your bag?")) clearCart()
-              }}
-              className="text-sm text-slate-muted hover:text-clay transition-colors"
-            >
-              Clear Cart
-            </button>
+            {confirmClear ? (
+              <div className="flex items-center gap-3">
+                <span className="text-xs text-slate-soft">Remove all {totalItems} items?</span>
+                <button
+                  onClick={() => {
+                    clearCart()
+                    setConfirmClear(false)
+                  }}
+                  className="text-xs font-medium text-clay hover:text-clay-soft transition-colors"
+                >
+                  Yes, clear
+                </button>
+                <button
+                  onClick={() => setConfirmClear(false)}
+                  className="text-xs font-medium text-slate-soft hover:text-slate transition-colors"
+                >
+                  Cancel
+                </button>
+              </div>
+            ) : (
+              <button
+                onClick={() => setConfirmClear(true)}
+                className="text-sm text-slate-muted hover:text-clay transition-colors"
+              >
+                Clear Cart
+              </button>
+            )}
             <Link
               href="/shop"
               className="text-sm text-sage hover:text-sage-dark transition-colors"
@@ -135,9 +149,9 @@ export default function CartPage() {
           </div>
         </div>
 
-        {/* Order summary */}
         <div className="lg:col-span-1">
-          <div className="sticky top-24 rounded-xl border border-stone bg-white p-6 space-y-4">
+          <DoubleBezel className="sticky top-24 card-noise">
+            <div className="bg-white p-6 space-y-4">
             <h2 className="font-heading text-lg text-slate">Order Summary</h2>
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
@@ -161,7 +175,8 @@ export default function CartPage() {
             >
               Proceed to Checkout
             </Link>
-          </div>
+            </div>
+          </DoubleBezel>
         </div>
       </div>
     </div>

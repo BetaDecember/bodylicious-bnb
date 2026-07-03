@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation"
 import Link from "next/link"
 import { motion } from "motion/react"
 import { getOrder } from "@/lib/orders"
+import { DoubleBezel } from "@/components/ui/double-bezel"
 import type { Order } from "@/lib/types"
 
 function ConfirmationContent() {
@@ -91,8 +92,10 @@ function ConfirmationContent() {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-        className="rounded-xl border border-stone bg-white overflow-hidden"
+        className="card-noise"
       >
+        <DoubleBezel>
+        <div className="bg-white overflow-hidden">
         {/* Order header */}
         <div className="px-6 py-4 border-b border-stone bg-stone/30">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
@@ -171,6 +174,8 @@ function ConfirmationContent() {
             </div>
           </div>
         </div>
+        </div>
+        </DoubleBezel>
       </motion.div>
 
       {/* What's next */}

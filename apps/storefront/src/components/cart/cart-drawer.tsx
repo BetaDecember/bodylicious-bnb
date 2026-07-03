@@ -11,6 +11,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet"
 import { ShippingProgress } from "@/components/cart/shipping-progress"
+import { ShoppingBag } from "@phosphor-icons/react/dist/ssr"
 import { toast } from "sonner"
 
 export function CartDrawer() {
@@ -34,11 +35,7 @@ export function CartDrawer() {
         {items.length === 0 ? (
           <div className="flex-1 flex flex-col items-center justify-center px-6 text-center">
             <div className="w-16 h-16 mb-4 rounded-full bg-stone flex items-center justify-center">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-slate-muted">
-                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
-                <path d="M3 6h18"/>
-                <path d="M16 10a4 4 0 0 1-8 0"/>
-              </svg>
+              <ShoppingBag className="w-7 h-7 text-slate-muted" weight="duotone" />
             </div>
             <p className="text-slate font-medium mb-1">Your bag is empty</p>
             <p className="text-sm text-slate-muted mb-6">Add something beautiful to get started.</p>

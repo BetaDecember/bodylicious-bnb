@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState, useEffect } from "react"
-import { ShoppingBag, MagnifyingGlass, List, User } from "@phosphor-icons/react/dist/ssr"
+import { ShoppingBag, MagnifyingGlass, List } from "@phosphor-icons/react/dist/ssr"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
@@ -28,13 +28,13 @@ export function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isHidden, setIsHidden] = useState(false)
   const [lastScrollY, setLastScrollY] = useState(0)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY
       setIsScrolled(currentScrollY > 40)
 
-      // Hide on scroll down past 200px, show on scroll up
       if (currentScrollY > lastScrollY && currentScrollY > 200) {
         setIsHidden(true)
       } else {
@@ -46,6 +46,8 @@ export function Header() {
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [lastScrollY])
+
+  const closeMobileMenu = () => setMobileMenuOpen(false)
 
   return (
     <header
@@ -72,7 +74,7 @@ export function Header() {
           )}
         >
           {/* Mobile menu */}
-          <Sheet>
+          <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
             <SheetTrigger
               render={<Button variant="ghost" size="icon" className="lg:hidden -ml-2" aria-label="Open menu" />}
             >
@@ -87,6 +89,7 @@ export function Header() {
                   <Link
                     key={link.href}
                     href={link.href}
+                    onClick={closeMobileMenu}
                     className={cn(
                       "block py-3 text-sm font-medium transition-colors rounded-lg px-3",
                       pathname === link.href
@@ -135,9 +138,6 @@ export function Header() {
                 <MagnifyingGlass className="h-5 w-5" />
               </Button>
             </Link>
-            <Button variant="ghost" size="icon" className="hidden sm:inline-flex" aria-label="Account">
-              <User className="h-5 w-5" />
-            </Button>
             <Button
               variant="ghost"
               size="icon"
